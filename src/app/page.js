@@ -1,41 +1,29 @@
-'use client';
+"use client";
 
+import Link from "next/link";
 import styles from "./page.module.css";
-import {useState} from "react";
 
-/*
-    TODO
-    Mensagem Olá só é alterada quando se clica num botão
-    Função do botão é ir buscar o que está no input e colocar na mensagem Olá
-
-    É NECESSÁRIO CRIAR UMA SEGUNDA VARIÁVEL DE ESTADO
- */
+const AUTHOR_NAME = "Rodrigo Sousa";
 
 export default function Home() {
-    // variável de estado
-    const [name, setName] = useState("mundo!");
-
-    // função
-    const alterName =
-        () => { setName("mundo!")}
-
-    return (
+  return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <h2>Olá {name}</h2>
+        <div className={styles.hero}>
+          <h1 className={styles.title}>Bem-vindo à Minha Lista de Tarefas</h1>
+          <p className={styles.subtitle}>
+            Organize o seu dia de forma simples e eficiente.
+          </p>
+        </div>
 
-          <button style={{width: '100px', fontSize: '16px'}} onClick={
-              () => {setName("MUNDO!!!!")}
-          }>
-              Clica em mim ;)
-          </button>
+        <div className={styles.card}>
+          <p className={styles.authorLabel}>Autor</p>
+          <p className={styles.authorName}>{AUTHOR_NAME}</p>
 
-          <button style={{width: '100px', fontSize: '16px'}} onClick={alterName}>
-              Clica em mim antes :D
-          </button>
-
-          <input value={name}
-                 onChange={(e) => setName(e.target.value)} />
+          <Link href="/todos" className={styles.btnPrimary}>
+            Ir para a Lista →
+          </Link>
+        </div>
       </main>
     </div>
   );
